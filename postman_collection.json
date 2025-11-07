@@ -1,0 +1,478 @@
+{
+    "info": {
+      "name": "Coffee Machine API",
+      "description": "Complete API collection for the Coffee Machine application. This collection includes all endpoints for making coffee, checking machine status, and filling containers.",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "_exporter_id": "coffee-machine-api"
+    },
+    "item": [
+      {
+        "name": "Root",
+        "item": [
+          {
+            "name": "Get API Info",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/",
+                "host": ["{{base_url}}"],
+                "path": [""]
+              },
+              "description": "Get basic API information and version"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "GET",
+                  "url": {
+                    "raw": "{{base_url}}/",
+                    "host": ["{{base_url}}"],
+                    "path": [""]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"message\": \"Coffee Machine API\",\n    \"version\": \"1.0.0\",\n    \"docs\": \"/docs\"\n}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Machine Status",
+        "item": [
+          {
+            "name": "Get Status",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/api/status",
+                "host": ["{{base_url}}"],
+                "path": ["api", "status"]
+              },
+              "description": "Get the current status of the coffee machine including:\n- Water level and capacity\n- Coffee level and capacity\n- Current status message"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "GET",
+                  "url": {
+                    "raw": "{{base_url}}/api/status",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "status"]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"water_level_ml\": 2000.0,\n    \"coffee_level_g\": 500.0,\n    \"water_capacity_ml\": 2000.0,\n    \"coffee_capacity_g\": 500.0,\n    \"message\": \"Machine is ready\"\n}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Make Coffee",
+        "item": [
+          {
+            "name": "Make Espresso",
+            "request": {
+              "method": "POST",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/api/make/espresso",
+                "host": ["{{base_url}}"],
+                "path": ["api", "make", "espresso"]
+              },
+              "description": "Make a single espresso.\n\n**Recipe:**\n- Coffee: 8g\n- Water: 24ml\n\n**Returns:**\n- Success status\n- Message\n- Remaining water and coffee levels"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "url": {
+                    "raw": "{{base_url}}/api/make/espresso",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "make", "espresso"]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"success\": true,\n    \"message\": \"Successfully made Espresso! Used 8.0g coffee and 24.0ml water.\",\n    \"water_remaining_ml\": 1976.0,\n    \"coffee_remaining_g\": 492.0\n}"
+              },
+              {
+                "name": "Insufficient Resources",
+                "originalRequest": {
+                  "method": "POST",
+                  "url": {
+                    "raw": "{{base_url}}/api/make/espresso",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "make", "espresso"]
+                  }
+                },
+                "status": "Bad Request",
+                "code": 400,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"detail\": \"Cannot make coffee: coffee container is empty (need 8.0g, have 0.0g)\"\n}"
+              }
+            ]
+          },
+          {
+            "name": "Make Double Espresso",
+            "request": {
+              "method": "POST",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/api/make/double-espresso",
+                "host": ["{{base_url}}"],
+                "path": ["api", "make", "double-espresso"]
+              },
+              "description": "Make a double espresso.\n\n**Recipe:**\n- Coffee: 16g\n- Water: 48ml\n\n**Returns:**\n- Success status\n- Message\n- Remaining water and coffee levels"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "url": {
+                    "raw": "{{base_url}}/api/make/double-espresso",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "make", "double-espresso"]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"success\": true,\n    \"message\": \"Successfully made Double Espresso! Used 16.0g coffee and 48.0ml water.\",\n    \"water_remaining_ml\": 1952.0,\n    \"coffee_remaining_g\": 484.0\n}"
+              }
+            ]
+          },
+          {
+            "name": "Make Americano",
+            "request": {
+              "method": "POST",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/api/make/americano",
+                "host": ["{{base_url}}"],
+                "path": ["api", "make", "americano"]
+              },
+              "description": "Make an americano.\n\n**Recipe:**\n- Coffee: 16g\n- Water: 148ml\n\n**Returns:**\n- Success status\n- Message\n- Remaining water and coffee levels"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "url": {
+                    "raw": "{{base_url}}/api/make/americano",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "make", "americano"]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"success\": true,\n    \"message\": \"Successfully made Americano! Used 16.0g coffee and 148.0ml water.\",\n    \"water_remaining_ml\": 1852.0,\n    \"coffee_remaining_g\": 484.0\n}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fill Containers",
+        "item": [
+          {
+            "name": "Fill Water",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"amount\": 100\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{base_url}}/api/fill/water",
+                "host": ["{{base_url}}"],
+                "path": ["api", "fill", "water"]
+              },
+              "description": "Fill the water container with the specified amount.\n\n**Parameters:**\n- `amount` (float, required): Amount in milliliters (must be > 0)\n\n**Returns:**\n- Updated machine status with new water level\n- Success message\n\n**Note:** The amount cannot exceed the container capacity. Current capacity: 2000ml"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"amount\": 100\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{base_url}}/api/fill/water",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "fill", "water"]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"water_level_ml\": 2100.0,\n    \"coffee_level_g\": 500.0,\n    \"water_capacity_ml\": 2000.0,\n    \"coffee_capacity_g\": 500.0,\n    \"message\": \"Successfully filled 100.0ml of water. New level: 2100.0ml\"\n}"
+              },
+              {
+                "name": "Overflow Error",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"amount\": 5000\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{base_url}}/api/fill/water",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "fill", "water"]
+                  }
+                },
+                "status": "Bad Request",
+                "code": 400,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"detail\": \"Cannot fill water container: adding 5000ml would cause overflow. Current level: 2000.0ml, capacity: 2000.0ml. Overflow would be: 5000.0ml\"\n}"
+              },
+              {
+                "name": "Validation Error",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"amount\": -100\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{base_url}}/api/fill/water",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "fill", "water"]
+                  }
+                },
+                "status": "Unprocessable Entity",
+                "code": 422,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"detail\": [\n        {\n            \"loc\": [\"body\", \"amount\"],\n            \"msg\": \"ensure this value is greater than 0\",\n            \"type\": \"value_error.number.not_gt\",\n            \"ctx\": {\"limit_value\": 0}\n        }\n    ]\n}"
+              }
+            ]
+          },
+          {
+            "name": "Fill Coffee",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"amount\": 50\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{base_url}}/api/fill/coffee",
+                "host": ["{{base_url}}"],
+                "path": ["api", "fill", "coffee"]
+              },
+              "description": "Fill the coffee container with the specified amount.\n\n**Parameters:**\n- `amount` (float, required): Amount in grams (must be > 0)\n\n**Returns:**\n- Updated machine status with new coffee level\n- Success message\n\n**Note:** The amount cannot exceed the container capacity. Current capacity: 500g"
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"amount\": 50\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{base_url}}/api/fill/coffee",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "fill", "coffee"]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"water_level_ml\": 2000.0,\n    \"coffee_level_g\": 550.0,\n    \"water_capacity_ml\": 2000.0,\n    \"coffee_capacity_g\": 500.0,\n    \"message\": \"Successfully filled 50.0g of coffee. New level: 550.0g\"\n}"
+              },
+              {
+                "name": "Overflow Error",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"amount\": 1000\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{base_url}}/api/fill/coffee",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "fill", "coffee"]
+                  }
+                },
+                "status": "Bad Request",
+                "code": 400,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n    \"detail\": \"Cannot fill coffee container: adding 1000g would cause overflow. Current level: 500.0g, capacity: 500.0g. Overflow would be: 1000.0g\"\n}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "variable": [
+      {
+        "key": "base_url",
+        "value": "http://localhost:8000",
+        "type": "string"
+      }
+    ]
+  }
+  
+  

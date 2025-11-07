@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./coffee_machine_state.json:/app/coffee_machine_state.json
+    environment:
+      - STORAGE_TYPE=file
+    restart: unless-stopped
+
